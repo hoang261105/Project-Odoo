@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- TREE VIEW -->
+    <record id="view_edu_classroom_tree" model="ir.ui.view">
+        <field name="name">edu.classroom.tree</field>
+        <field name="model">edu.classroom</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách phòng học">
+                <field name="name" />
+                <field name="capacity" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_edu_classroom_form" model="ir.ui.view">
+        <field name="name">edu.classroom.form</field>
+        <field name="model">edu.classroom</field>
+        <field name="arch" type="xml">
+            <form string="Phòng học">
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="capacity" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_edu_classroom_search" model="ir.ui.view">
+        <field name="name">edu.classroom.search</field>
+        <field name="model">edu.classroom</field>
+        <field name="arch" type="xml">
+            <search string="Tìm phòng học">
+                <field name="name" />
+
+                <filter
+                    name="capacity_gt_30"
+                    string="Sức chứa > 30"
+                    domain="[('capacity', '>', 30)]" />
+            </search>
+        </field>
+    </record>
+
+</odoo>

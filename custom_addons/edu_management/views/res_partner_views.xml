@@ -1,0 +1,55 @@
+<odoo>
+    <record id="view_partner_form_education_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.education.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+
+            <!-- Checkbox Là giảng viên -->
+            <xpath expr="//sheet/group" position="before">
+                <group>
+                    <field name="is_instructor" />
+                </group>
+            </xpath>
+
+            <xpath expr="//sheet/group" position="before">
+                <group>
+                    <field name="teaching_session_count" />
+                </group>
+            </xpath>
+            
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    type="object"
+                    name="action_open_teaching_sessions"
+                    class="oe_stat_button"
+                    icon="fa-graduation-cap"
+                    invisible="is_instructor == False">
+                    <field name="teaching_session_count" widget="statinfo" />
+                </button>
+            </xpath>
+
+
+            <!-- Tab Education -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Education">
+
+                    <!-- Lớp đang dạy -->
+                    <group string="Giảng dạy"
+                        invisible="is_instructor == False">
+                        <field name="session_teaching_ids" readonly="1" />
+                    </group>
+
+                    <!-- Lớp đang học -->
+                    <group string="Đang học">
+                        <field name="session_attending_ids"
+                            widget="many2many_tags" />
+                    </group>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

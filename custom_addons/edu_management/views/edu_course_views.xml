@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_edu_course_form" model="ir.ui.view">
+        <field name="name">edu.course.form</field>
+        <field name="model">edu.course</field>
+        <field name="arch" type="xml">
+            <form string="Khóa học">
+                <header>
+                    <button
+                        name="action_view_sessions"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-university">
+
+                        <field name="session_count" widget="statinfo"
+                            string="Lớp học" />
+                    </button>
+                </header>
+
+
+                <sheet>
+                    <notebook>
+                        <page string="Thông tin chung">
+                            <group>
+                                <group>
+                                    <field name="name" />
+                                    <field name="level" />
+                                    <field name="subject_id" />
+
+                                </group>
+                                <group>
+                                    <field name="active" />
+                                </group>
+                            </group>
+
+                            <group>
+                                <field name="description" />
+                            </group>
+                            <group>
+                                <field name="responsible_id" />
+                            </group>
+                        </page>
+
+                        <page string="Danh sách lớp">
+                            <field name="session_ids" context="{'default_course_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="name" />
+                                    <field name="instructor_id" />
+                                    <field name="start_date" />
+                                    <field name="duration" />
+                                </tree>
+                            </field>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_edu_course_tree" model="ir.ui.view">
+        <field name="name">edu.course.tree</field>
+        <field name="model">edu.course</field>
+        <field name="arch" type="xml">
+            <tree string="Khóa học"
+                decoration-muted="active == False">
+                <field name="name" />
+                <field name="subject_id" />
+                <field name="level" />
+                <field name="responsible_id" />
+                <field name="active" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_edu_course_search" model="ir.ui.view">
+        <field name="name">edu.course.search</field>
+        <field name="model">edu.course</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm khóa học">
+
+                <!-- Search fields -->
+                <field name="name" string="Tên khóa học" />
+                <field name="responsible_id" string="Người phụ trách" />
+
+                <!-- Filters -->
+                <filter
+                    string="Khóa học đang đóng"
+                    name="inactive_courses"
+                    domain="[('active', '=', False)]"
+                />
+
+                <!-- Group By (optional but recommended) -->
+                <group expand="0" string="Nhóm theo">
+                    <filter
+                        string="Người phụ trách"
+                        name="group_by_responsible"
+                        context="{'group_by': 'responsible_id'}"
+                    />
+                    <filter
+                        string="Môn học"
+                        name="group_by_subject"
+                        context="{'group_by': 'subject_id'}"
+                    />
+                </group>
+
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edu_course_admin,access_edu_course_admin,model_edu_course,group_demo,1,1,1,1
+access_edu_session_admin,access_edu_session_admin,model_edu_session,group_demo,1,1,1,1
+access_edu_classroom_admin,access_edu_classroom_admin,model_edu_classroom,group_demo,1,1,1,1
+access_edu_subject_admin,access_edu_subject_admin,model_edu_subject,group_demo,1,1,1,1
+access_edu_res_partner_admin,access_edu_res_partner_admin,model_res_partner,group_demo,1,1,1,1
+access_edu_product_admin,access_edu_product_admin,model_product_template,group_demo,1,1,1,1

@@ -1,0 +1,9 @@
+<odoo>
+    <record id="seq_edu_session" model="ir.sequence">
+        <field name="name">Edu Session</field>
+        <field name="code">edu.session</field>
+        <field name="prefix">SESS/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
