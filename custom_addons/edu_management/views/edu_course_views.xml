@@ -27,7 +27,7 @@
                                     <field name="name" />
                                     <field name="level" />
                                     <field name="subject_id" />
-
+                                    <field name="product_id"/>
                                 </group>
                                 <group>
                                     <field name="active" />
@@ -110,5 +110,11 @@
 
             </search>
         </field>
+    </record>
+
+    <record id="action_edu_course" model="ir.actions.act_window">
+        <field name="name">Quản lý khóa học</field>
+        <field name="res_model">edu.course</field>
+        <field name="view_mode">tree,form,search</field>
     </record>
 </odoo>

@@ -7,5 +7,4 @@ class ProductTemplate(models.Model):
 
     is_edu_fee = fields.Boolean(string="Đã đóng học phí chưa?", 
                                 default=False)
-    list_price = fields.Float(string="Giá niêm yết (học phí)", 
-                              default=0.0)
+    

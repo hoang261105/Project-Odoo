@@ -39,6 +39,12 @@ class EduCourse(models.Model):
         string='Danh sách lớp'
     )
 
+    product_id = fields.Many2one(
+        'product.template',
+        string="Sản phẩm / Học phí",
+        required=True
+    )
+
     session_count = fields.Integer(
         string="Số lớp",
         compute="_compute_session_count"
@@ -77,12 +83,4 @@ class EduCourse(models.Model):
                 ('course_id', '=', record.id)
             ])
 
-
-class ResUsers(models.Model):
-    _inherit = "res.users"
-
-    course_ids = fields.One2many(
-        'edu.course',
-        'responsible_id',
-        string='Khóa học'
-    )
+    

@@ -21,12 +21,13 @@ Long description of module's purpose
 
     # always loaded
     'data': [
-        'security/demo_groups.xml',
+        'security/edu_groups.xml',
         'security/ir.model.access.csv',
         'data/ir_sequence_data.xml',
         'views/edu_course_views.xml',
         'views/edu_session_views.xml',
         'views/edu_classroom_views.xml',
+        'views/product_views.xml',
         'views/res_partner_views.xml',
         'views/edu_menu.xml',
     ],

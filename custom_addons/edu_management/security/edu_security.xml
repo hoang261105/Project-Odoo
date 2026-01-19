@@ -1,0 +1,10 @@
+<odoo>
+    <record id="rule_edu_session_user_own_or_in_charge" model="ir.rule">
+        <field name="name">User: Only see own or in-charge sessions</field>
+        <field name="model_id" ref="model_edu_session"/>
+        <field name="domain_force">
+            ['|', ('create_uid', '=', user.id), ('instructor_id', '=', user.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

@@ -12,13 +12,6 @@
                 </group>
             </xpath>
 
-            <xpath expr="//sheet/group" position="before">
-                <group>
-                    <field name="teaching_session_count" />
-                </group>
-            </xpath>
-            
-
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button
                     type="object"
@@ -36,13 +29,22 @@
                 <page string="Education">
 
                     <!-- Lớp đang dạy -->
-                    <group string="Giảng dạy"
-                        invisible="is_instructor == False">
-                        <field name="session_teaching_ids" readonly="1" />
+                   <group string="Giảng dạy"
+                           invisible="is_instructor == False">
+                        <field name="session_teaching_ids" readonly="1">
+                            <tree string="Lớp đang dạy">
+                                <field name="name"/>
+                                <field name="course_id"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="taken_seats" widget="progressbar"/>
+                                <field name="state"/>
+                            </tree>
+                        </field>
                     </group>
 
                     <!-- Lớp đang học -->
-                    <group string="Đang học">
+                    <group string="Đang học" invisible="is_instructor == True">
                         <field name="session_attending_ids"
                             widget="many2many_tags" />
                     </group>

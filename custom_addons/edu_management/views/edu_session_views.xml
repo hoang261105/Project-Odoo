@@ -1,13 +1,5 @@
 <odoo>
 
-    <!-- Action -->
-    <record id="action_edu_session" model="ir.actions.act_window">
-        <field name="name">Buổi học</field>
-        <field name="res_model">edu.session</field>
-        <field name="view_mode">kanban,calendar,tree,form</field>
-        
-    </record>
-
     <record id="view_edu_session_calendar" model="ir.ui.view">
         <field name="name">edu.session.calendar</field>
         <field name="model">edu.session</field>
@@ -24,6 +16,7 @@
                 <field name="classroom_id" />
                 <field name="instructor_id" />
                 <field name="state" />
+                <field name="revenue"/>
             </calendar>
         </field>
     </record>
@@ -46,6 +39,7 @@
                 <field name="instructor_id"/>
                 <field name="start_date"/>
                 <field name="end_date"/>
+                <field name="revenue"/>
 
                 <!-- Progress bar -->
                 <field
@@ -67,22 +61,62 @@
         <field name="model">edu.session</field>
         <field name="arch" type="xml">
             <form string="Buổi học">
+                <header>
+                    <button name="action_open"
+                        type="object"
+                        string="Confirm / Open"
+                        class="btn-primary"
+                        invisible="state != 'draft'"/>
+
+                    <button 
+                        name="action_running"
+                        type="object"
+                        string="Start"
+                        class="btn-primary"
+                        invisible="state != 'open'"
+                    />
+
+                    <button
+                        name="action_done"
+                        type="object"
+                        string="Done"
+                        class="btn-primary"
+                        invisible="state != 'running'"/>
+
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        class="btn-secondary"
+                        invisible="state in ('running', 'done', 'cancel')"
+                    />
+
+                    <button name="action_reset_to_draft"
+                        type="object"
+                        string="Reset to Draft"
+                        class="btn-secondary"
+                        groups="edu_management.group_edu_manager"
+                        invisible="state == 'draft'"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="code" />
-                        <field name="name" />
-                        <field name="course_id" />
-                        <field name="classroom_id" />
-                        <field name="instructor_id" />
-                        <field name="start_date" />
-                        <field name="duration" />
+                        <field name="name" readonly="state in ('running', 'done', 'cancel')"/>
+                        <field name="course_id" readonly="state in ('running', 'done', 'cancel')"/>
+                        <field name="classroom_id" readonly="state in ('running', 'done', 'cancel')"/>
+                        <field name="instructor_id" readonly="state in ('running', 'done', 'cancel')"/>
+                        <field name="start_date" readonly="state in ('running', 'done', 'cancel')"/>
+                        <field name="duration" readonly="state in ('running', 'done', 'cancel')"/>
                         <field name="state" />
+                        <field name="revenue" readonly="1" groups="edu_management.group_edu_manager"/>
                     </group>
 
                     <notebook>
                         <page string="Học viên">
                             <field name="student_ids"
-                                widget="many2many_tags" />
+                                widget="many2many_tags" 
+                                domain="[('is_instructor','=',False)]"
+                                readonly="state in ('running', 'done', 'cancel')"/>
                         </page>
                     </notebook>
                 </sheet>
@@ -140,5 +174,81 @@
             </kanban>
 
         </field>
+    </record>
+
+    <!-- Pivot View: Revenue Analysis -->
+    <record id="view_edu_session_pivot" model="ir.ui.view">
+        <field name="name">edu.session.pivot.revenue</field>
+        <field name="model">edu.session</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích doanh thu">
+                <field name="revenue" type="measure"/>
+                <field name="course_id" type="row"/>
+                <field name="instructor_id" type="row"/>
+                <field name="start_date" type="col" interval="month"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View: Bar - Student Count by Course -->
+    <record id="view_edu_session_graph_bar" model="ir.ui.view">
+        <field name="name">edu.session.graph.bar</field>
+        <field name="model">edu.session</field>
+        <field name="arch" type="xml">
+            <graph string="So sánh số học viên theo Khóa học" type="bar">
+                <field name="course_id" type="row"/>
+                <field name="student_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View: Pie - Sessions by State -->
+    <record id="view_edu_session_graph_pie" model="ir.ui.view">
+        <field name="name">edu.session.graph.pie</field>
+        <field name="model">edu.session</field>
+        <field name="arch" type="xml">
+            <graph string="Tỉ lệ lớp theo Trạng thái" type="pie">
+                <field name="state" type="row"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_edu_session_search" model="ir.ui.view">
+        <field name="name">edu.session.search</field>
+        <field name="model">edu.session</field>
+        <field name="arch" type="xml">
+            <search string="Tìm lớp học">
+
+                <!-- Search Fields -->
+                <field name="name" string="Tên lớp"/>
+                <field name="code" string="Mã lớp"/>
+                <field name="course_id"/>
+                <field name="instructor_id"/>
+
+                <!-- Filters -->
+                <filter
+                    string="Lớp khai giảng tuần này"
+                    name="this_week"
+                    domain="[('is_this_week','=',True)]"
+                />
+
+                <!-- Doanh thu > 10 triệu -->
+                <filter
+                    string="Doanh thu &gt; 10 triệu"
+                    name="revenue_gt_10m"
+                    domain="[('revenue', '&gt;', 10000000)]"
+                />
+            </search>
+        </field>
+    </record>
+
+
+    <!-- Action -->
+    <record id="action_edu_session" model="ir.actions.act_window">
+        <field name="name">Buổi học</field>
+        <field name="res_model">edu.session</field>
+        <field name="view_mode">kanban,calendar,tree,form,pivot,graph,search</field>
     </record>
 </odoo>

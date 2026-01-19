@@ -5,3 +5,13 @@ access_edu_classroom_admin,access_edu_classroom_admin,model_edu_classroom,group_
 access_edu_subject_admin,access_edu_subject_admin,model_edu_subject,group_demo,1,1,1,1
 access_edu_res_partner_admin,access_edu_res_partner_admin,model_res_partner,group_demo,1,1,1,1
 access_edu_product_admin,access_edu_product_admin,model_product_template,group_demo,1,1,1,1
+
+access_edu_session_user,edu.session user,model_edu_session,edu_management.group_edu_user,1,1,0,0
+access_edu_course_user,edu.course user,model_edu_course,edu_management.group_edu_user,1,0,0,0
+access_edu_subject_user,edu.subject user,model_edu_subject,edu_management.group_edu_user,1,0,0,0
+access_edu_classroom_user,edu.classroom user,model_edu_classroom,edu_management.group_edu_user,1,0,0,0
+
+access_edu_session_manager,edu.session manager,model_edu_session,edu_management.group_edu_manager,1,1,1,1
+access_edu_course_manager,edu.course manager,model_edu_course,edu_management.group_edu_manager,1,1,1,1
+access_edu_subject_manager,edu.subject manager,model_edu_subject,edu_management.group_edu_manager,1,1,1,1
+access_edu_classroom_manager,edu.classroom manager,model_edu_classroom,edu_management.group_edu_manager,1,1,1,1

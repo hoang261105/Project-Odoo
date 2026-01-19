@@ -1,0 +1,42 @@
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_edu_fee_tree" model="ir.ui.view">
+        <field name="name">product.template.edu.fee.tree</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách học phí">
+                <field name="name"/>
+                <field name="list_price"/>
+                <field name="is_edu_fee"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_edu_fee_form" model="ir.ui.view">
+        <field name="name">product.template.edu.fee.form</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <form string="Học phí">
+                <sheet>
+                    <group>
+                        <field name="name" string="Tên khóa học / Học phí"/>
+                        <field name="list_price" string="Học phí"/>
+                        <field name="is_edu_fee"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_edu_fee_products" model="ir.actions.act_window">
+        <field name="name">Học phí</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_edu_fee','=',True)]</field>
+        <field name="view_id" ref="view_edu_fee_tree"/>
+    </record>
+
+</odoo>

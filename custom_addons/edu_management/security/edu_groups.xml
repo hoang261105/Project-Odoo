@@ -1,0 +1,29 @@
+<odoo>
+
+    <!-- Category -->
+    <record id="module_category_edu" model="ir.module.category">
+        <field name="name">Education Management</field>
+        <field name="description">Quản lý đào tạo</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- Group: Admin Course -->
+    <record id="group_demo" model="res.groups">
+        <field name="name">Admin Course</field>
+        <field name="category_id" ref="module_category_edu"/>
+    </record>
+
+    <!-- Group: User -->
+    <record id="group_edu_user" model="res.groups">
+        <field name="name">Education User</field>
+        <field name="category_id" ref="module_category_edu"/>
+    </record>
+
+    <!-- Group: Manager -->
+    <record id="group_edu_manager" model="res.groups">
+        <field name="name">Education Manager</field>
+        <field name="category_id" ref="module_category_edu"/>
+        <field name="implied_ids" eval="[(4, ref('group_edu_user'))]"/>
+    </record>
+
+</odoo>

@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models, fields, api
 
 
 class ResPartner(models.Model):
@@ -17,46 +17,48 @@ class ResPartner(models.Model):
     session_teaching_ids = fields.One2many(
         'edu.session',
         'instructor_id',
-        string="Lớp đang dạy"
+        string="Lớp đang dạy",
+        domain=[('state', '=', 'running')]
     )
 
     session_attending_ids = fields.Many2many(
         'edu.session',
-        'edu_session_student_rel',   
-        'partner_id',               
-        'session_id',                  
+        'edu_session_student_rel',
+        'partner_id',
+        'session_id',
         string="Lớp đang học"
     )
 
+    @api.depends('session_teaching_ids')
     def _compute_teaching_session_count(self):
-        Session = self.env['edu.session']
         for partner in self:
-            user = self.env['res.users'].search(
-                [('partner_id', '=', partner.id)],
-                limit=1
-            )
-            if user:
-                partner.teaching_session_count = Session.search_count([
-                    ('instructor_id', '=', user.id)
-                ])
-            else:
-                partner.teaching_session_count = 0
+            partner.teaching_session_count = len(partner.session_teaching_ids)
 
     def action_open_teaching_sessions(self):
         self.ensure_one()
-
-        user = self.env['res.users'].search(
-            [('partner_id', '=', self.id)],
-            limit=1
-        )
 
         return {
             'type': 'ir.actions.act_window',
             'name': 'Lớp đang dạy',
             'res_model': 'edu.session',
             'view_mode': 'kanban,tree,form',
-            'domain': [('instructor_id', '=', user.id)] if user else [('id', '=', 0)],
+            'domain': [
+                ('instructor_id', '=', self.id)
+            ],
             'context': {
-                'default_instructor_id': user.id if user else False
+                'default_instructor_id': self.id
             }
         }
+
+    def write(self, vals):
+        res = super().write(vals)
+
+        # Nếu bỏ tick giảng viên
+        if 'is_instructor' in vals and not vals['is_instructor']:
+            Session = self.env['edu.session']
+
+            for partner in self:
+                sessions = Session.search([('instructor_id', '=', partner.id)])
+                sessions.write({'instructor_id': False})
+
+        return res

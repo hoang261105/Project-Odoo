@@ -5,37 +5,6 @@
         name="Quản lý đào tạo"
         sequence="10"/>
 
-    <!-- ACTION -->
-    <record id="action_edu_course" model="ir.actions.act_window">
-        <field name="name">Quản lý khóa học</field>
-        <field name="res_model">edu.course</field>
-        <field name="view_mode">tree,form</field>
-    </record>
-
-    <record id="action_edu_session" model="ir.actions.act_window">
-        <field name="name">Quản lý lớp học</field>
-        <field name="res_model">edu.session</field>
-        <field name="view_mode">tree,form</field>
-    </record>
-
-    <record id="action_edu_classroom" model="ir.actions.act_window">
-        <field name="name">Quản lý phòng học</field>
-        <field name="res_model">edu.classroom</field>
-        <field name="view_mode">tree,form</field>
-    </record>
-
-    <!-- <record id="action_edu_report" model="ir.actions.act_window">
-        <field name="name">Báo cáo</field>
-        <field name="res_model">edu.session</field>
-        <field name="view_mode">tree,form</field>
-    </record>
-
-    <record id="action_edu_config" model="ir.actions.act_window">
-        <field name="name">Cấu hình</field>
-        <field name="res_model">edu.config</field>
-        <field name="view_mode">tree,form</field>
-    </record> -->
-
     <!-- MENU CON -->
     <menuitem
         id="menu_edu_course"
@@ -65,10 +34,22 @@
         action="action_edu_session"
         sequence="40"/>
 
+    <menuitem id="menu_edu_root" name="Education"/>
+    
     <menuitem
         id="menu_edu_config"
         name="Cấu hình"
         parent="menu_root"
         action="action_edu_session"
         sequence="50"/>
+
+    <menuitem id="menu_edu_fee_root"
+          name="Học phí"
+          parent="menu_edu_root"
+          sequence="30"/>
+
+    <menuitem id="menu_edu_fee_products"
+          name="Danh sách học phí"
+          parent="menu_edu_fee_root"
+          action="action_edu_fee_products"/>
 </odoo>

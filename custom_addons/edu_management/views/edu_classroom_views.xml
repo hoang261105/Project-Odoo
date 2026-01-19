@@ -44,4 +44,9 @@
         </field>
     </record>
 
+    <record id="action_edu_classroom" model="ir.actions.act_window">
+        <field name="name">Quản lý phòng học</field>
+        <field name="res_model">edu.classroom</field>
+        <field name="view_mode">tree,form,search</field>
+    </record>
 </odoo>
